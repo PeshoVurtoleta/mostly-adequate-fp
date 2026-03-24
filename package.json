@@ -1,0 +1,72 @@
+{
+  "name": "@zakkster/mostly-adequate-fp",
+  "version": "1.0.0",
+  "description": "The FP toolkit from Professor Frisby's Mostly Adequate Guide — curry, compose, Maybe, Either, IO, Task, and 40+ helpers as a real, importable module.",
+  "author": "Zahary Shinikchiev <shinikchiev@yahoo.com>",
+  "license": "CC-BY-SA-4.0",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "types": "./src/index.d.ts"
+    },
+    "./core": {
+      "import": "./src/core.js",
+      "types": "./src/core.d.ts"
+    },
+    "./data": {
+      "import": "./src/data.js",
+      "types": "./src/data.d.ts"
+    },
+    "./helpers": {
+      "import": "./src/helpers.js",
+      "types": "./src/helpers.d.ts"
+    },
+    "./logic": {
+      "import": "./src/logic.js",
+      "types": "./src/logic.d.ts"
+    },
+    "./interop": {
+      "import": "./src/interop.js",
+      "types": "./src/interop.d.ts"
+    }
+  },
+  "files": [
+    "src/",
+    "llms.txt",
+    "LICENSE"
+  ],
+  "keywords": [
+    "functional-programming",
+    "fp",
+    "monad",
+    "maybe",
+    "either",
+    "io",
+    "task",
+    "curry",
+    "compose",
+    "pipe",
+    "functor",
+    "applicative",
+    "mostly-adequate"
+  ],
+  "sideEffects": false,
+  "homepage": "https://github.com/PeshoVurtoleta/@zakkster/mostly-adequate-fp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PeshoVurtoleta/@zakkster/mostly-adequate-fp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PeshoVurtoleta/@zakkster/mostly-adequate-fp/issues",
+    "email": "shinikchiev@yahoo.com"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "types": "src/index.d.ts"
+}

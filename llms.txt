@@ -1,0 +1,33 @@
+# @zakkster/mostly-adequate-fp
+> The FP toolkit from Professor Frisby's Mostly Adequate Guide — as a real, importable module.
+
+## Install
+npm i @zakkster/mostly-adequate-fp
+
+## Modules
+import { curry, compose, pipe, partial, trace } from '@zakkster/mostly-adequate-fp/core';
+import { Maybe, Either, Left, Right, IO, Task, Identity } from '@zakkster/mostly-adequate-fp/data';
+import { map, chain, prop, safeProp, filter, reduce, head, split, join } from '@zakkster/mostly-adequate-fp/helpers';
+import { ifElse, when, unless, cond, allPass, anyPass, defaultTo } from '@zakkster/mostly-adequate-fp/logic';
+import { promiseToTask, taskToPromise } from '@zakkster/mostly-adequate-fp/interop';
+
+## Or import everything
+import { curry, compose, Maybe, map, ifElse } from '@zakkster/mostly-adequate-fp';
+
+## Key Types
+- Maybe: null elimination. Maybe.of(x).map(fn) — Nothing skips, Just transforms
+- Either: error branching. Right flows, Left short-circuits
+- IO: lazy sync side-effects. Defers until .run()
+- Task: lazy async (like Promise but lazy). Defers until .fork(reject, resolve)
+- Identity: simplest container. Box a value, map over it.
+
+## Key Functions
+- curry(fn): auto-curry to fn.length. curryN(arity, fn) for explicit arity
+- compose(f, g)(x) = f(g(x)), pipe(f, g)(x) = g(f(x))
+- map(fn, functor): works on Array, Maybe, Either, IO, Task
+- safeProp(key, obj): returns Maybe (Nothing for missing/null)
+- ifElse(pred, onTrue, onFalse, x): functional branching
+- promiseToTask(promiseFn): converts Promise-returning fn to lazy Task
+
+## License
+CC BY-SA 4.0 — derived from the Mostly Adequate Guide by Brian Lonsdorf
